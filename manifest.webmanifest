@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "今日驚喜扭蛋所",
+  "short_name": "驚喜扭蛋所",
+  "description": "完成正經事，抽點不正經的。",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7e9",
+  "theme_color": "#ff7f9f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
