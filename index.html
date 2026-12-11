@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ff7f9f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日驚喜扭蛋所</title>
+<style>
+:root{--ink:#302b43;--pink:#ff7f9f;--yellow:#ffd66b;--mint:#a9e8d5;--purple:#b9a2ff;--paper:#fffaf1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 10%,#ffe2e9 0 9%,transparent 10%),radial-gradient(circle at 90% 15%,#e6ddff 0 8%,transparent 9%),linear-gradient(135deg,#fff7e9,#f8efff);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:clamp(24px,5vw,38px);font-weight:1000;letter-spacing:1px}.logo span{display:inline-block;transform:rotate(-8deg);background:var(--yellow);padding:3px 10px;border-radius:12px}.coin{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+.tagline{margin:8px 0 20px;color:#716980;font-weight:700}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,button{border:2px solid var(--ink);border-radius:14px;padding:10px 15px;background:#fff;color:var(--ink);font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.12s}.tab.active{background:var(--yellow)}button:active,.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.panel{display:none;background:#fffdf8;border:3px solid var(--ink);border-radius:24px;padding:20px;box-shadow:7px 7px 0 var(--ink)}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:#fff;border:2px solid #e6ddeb;border-radius:18px;padding:16px}.section-title{font-size:21px;font-weight:1000;margin:0 0 12px}.muted{color:#81798e;font-size:14px}.entry{display:flex;gap:8px;margin:12px 0}.entry input{min-width:0;flex:1;border:2px solid #d8cfe2;border-radius:12px;padding:12px;font:inherit}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed #e5dce9}.task:last-child{border:0}.task label{flex:1;overflow-wrap:anywhere}.task.done label{text-decoration:line-through;color:#aaa}.task small{color:#a49aaa}.task button{padding:5px 9px;box-shadow:none;border-width:1px}.progress{height:13px;background:#eee5f4;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:.3s}.machine-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px;background:linear-gradient(160deg,#fff0f4,#f0eaff);border-radius:20px;padding:18px}.machine{font-size:100px;filter:drop-shadow(5px 7px 0 #d6c8e9);animation:bob 2s infinite ease-in-out}.machine.shake{animation:shake .12s infinite}.capsule{font-size:55px;display:none;animation:pop .45s cubic-bezier(.2,1.7,.4,1)}@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}@keyframes shake{25%{transform:rotate(-9deg) translateX(-5px)}75%{transform:rotate(9deg) translateX(5px)}}@keyframes pop{from{transform:scale(.1) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}.bigbtn{background:var(--pink);font-size:18px;margin-top:12px}.result{display:none;margin-top:14px;background:#fff;border:3px dashed var(--pink);border-radius:18px;padding:16px;text-align:center}.result.show{display:block;animation:pop .35s}.result .emoji{font-size:55px}.result h3{margin:5px 0;font-size:23px}.collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.item{background:#fff;border:2px solid #eadff0;border-radius:16px;padding:12px;text-align:center}.item b{display:block}.item .emoji{font-size:38px}.empty{text-align:center;padding:30px;color:#958ba0}.statrow{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:120px;background:#fff0c8;border-radius:14px;padding:14px;text-align:center}.stat strong{display:block;font-size:26px}.toast{min-height:22px;color:#a04b68;font-weight:800;margin-top:8px}
+footer{text-align:center;color:#91889a;font-size:12px;margin-top:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:14px}.machine-wrap{min-height:280px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="logo">🎪 今日<span>驚喜</span>扭蛋所</div><div class="coin">🪙 <span id="coins">0</span> 枚扭蛋幣</div></header>
+<p class="tagline">完成正經事，抽點不正經的。｜人生很忙，至少扭蛋要很鬧。</p>
+<nav class="tabs"><button class="tab active" data-tab="tasks">📋 今日待辦</button><button class="tab" data-tab="gacha">🎁 驚喜扭蛋</button><button class="tab" data-tab="book">📚 我的收藏</button><button class="tab" data-tab="stats">📊 戰績中心</button></nav>
+<section class="panel active" id="tasks"><div class="grid">
+<div class="card"><h2 class="section-title">今天要當個有用的人嗎？</h2><div class="entry"><input id="taskInput" maxlength="45" placeholder="例如：交作業、倒垃圾、拯救世界…"><button id="addTask">＋ 新增</button></div><div id="taskList"></div><p class="muted">每完成一件事，就獲得 1 枚扭蛋幣。完成過的任務不會重複發幣。</p></div>
+<div class="card"><h2 class="section-title">今日生產力（假裝很忙）</h2><div class="statrow"><div class="stat"><strong id="doneCount">0</strong>已完成</div><div class="stat"><strong id="leftCount">0</strong>待努力</div></div><div class="progress"><i id="progress"></i></div><div id="progressText" class="muted">目前進度：0%　老闆表示欣慰。</div><p style="font-size:38px;text-align:center;margin:12px">🫡</p></div></div></section>
+<section class="panel" id="gacha"><div class="grid"><div class="machine-wrap"><div class="machine" id="machine">🎰</div><div class="capsule" id="capsule">🟣</div><h2>命運扭蛋機</h2><p class="muted">裡面可能是好運，也可能是廢話。人生就是這樣。</p><button class="bigbtn" id="draw">我要抽！(1 枚幣)</button><div class="toast" id="gachaMsg">目前扭蛋幣：0</div></div><div class="card"><h2 class="section-title">可能抽到的東西</h2><p>🔮 今日運勢：星星幾顆由扭蛋說了算</p><p>🧦 幸運物：可能是襪子，也可能是你的尊嚴</p><p>🫠 搞笑厄運：今天走路請小心自己的腳</p><p>🎯 神秘任務：做一件小小的好事</p><p>👾 怪物出沒：獲得一位新室友（不能退貨）</p><p class="muted">每次抽取都會隨機揭曉，抽到的結果會留在收藏裡。</p></div></div><div class="result" id="result"><div class="emoji" id="resultEmoji">🎉</div><h3 id="resultTitle"></h3><p id="resultText"></p></div></section>
+<section class="panel" id="book"><h2 class="section-title">我的荒謬收藏館</h2><p class="muted">抽過的驚喜都在這裡，證明你真的有在努力（以及有在亂抽）。</p><div id="collection" class="collection"></div></section>
+<section class="panel" id="stats"><h2 class="section-title">人生戰績中心</h2><div class="statrow"><div class="stat"><strong id="allDone">0</strong>累積完成任務</div><div class="stat"><strong id="drawCount">0</strong>扭蛋抽取次數</div><div class="stat"><strong id="collectionCount">0</strong>收藏數量</div></div><p id="rankText" style="font-weight:900;font-size:18px;margin-top:20px">稱號：待機中的傳說</p><p class="muted">數據僅供自我感覺良好使用。</p></section>
+<footer>今日驚喜扭蛋所 © 不保證運勢準確，尤其是星期一。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data={tasks:[],coins:0,collection:[],draws:0};
+try{const saved=JSON.parse(localStorage.getItem('gachaTodoSave'));if(saved)data={...data,...saved}}catch(e){}
+const surprises=[
+['🔮','今日運勢：普通偏鬧','★★★★☆｜今天適合做自己。做別人可能會很累。'],
+['🧦','幸運物：一隻襪子','請珍惜它。另一隻襪子可能正在展開自己的冒險。'],
+['🫠','今日厄運：腦袋緩衝中','今天反應可能慢半拍，請允許自己載入一下。'],
+['🍜','幸運食物：泡麵','宇宙說你值得一碗熱騰騰的快樂。記得小心燙口！'],
+['👾','怪物入住！','你獲得一隻「拖延獸」。牠會陪你拖延，但請不要餵牠作業。'],
+['🎯','神秘任務：稱讚別人','今天找一個人，真心稱讚他一件小事。友善值 +1。'],
+['🪨','今日幸運物：路邊小石頭','恭喜！你今天的運勢堅若磐石。請勿把石頭當午餐。'],
+['🦆','突發事件：鴨鴨認證','一隻看不見的鴨子認為你今天很可以。嘎！'],
+['💤','宇宙通知：休息一下','你不是電池，不用一直滿格。喝口水、伸展一下吧。'],
+['👑','隱藏稱號：人間小隊長','你成功完成了今天的一些事。雖然不多，但很值得鼓掌。'],
+['🧋','幸運飲料：珍珠奶茶','珍珠今天會努力上浮，你也要努力（慢慢來就好）。'],
+['🪄','神秘魔法：東西就在眼前','你今天可能會找不到手上拿著的東西。魔法很合理。']
+];
+function save(){localStorage.setItem('gachaTodoSave',JSON.stringify(data));render()}
+function render(){
+$('coins').textContent=data.coins;
+$('taskList').innerHTML=data.tasks.length?data.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-check="${i}"><label>${escapeHtml(t.name)}</label><small>${t.done?'已領幣':'未完成'}</small><button data-del="${i}" aria-label="刪除">✕</button></div>`).join(''):'<div class="empty">目前沒有任務。太閒了吧？快新增一個！</div>';
+const done=data.tasks.filter(t=>t.done).length,total=data.tasks.length,pct=total?Math.round(done/total*100):0;
+$('doneCount').textContent=done;$('leftCount').textContent=total-done;$('progress').style.width=pct+'%';$('progressText').textContent=`目前進度：${pct}%　${pct===100&&total?'今天的你，根本是傳說！':'慢慢來，羅馬不是一天蓋好，待辦也不是。'}`;
+$('gachaMsg').textContent=`目前扭蛋幣：${data.coins} 枚`;$('draw').disabled=data.coins<1;
+$('collection').innerHTML=data.collection.length?data.collection.slice().reverse().map(x=>`<div class="item"><div class="emoji">${x.emoji}</div><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.text)}</small></div>`).join(''):'<div class="empty" style="grid-column:1/-1">收藏館空空如也。扭蛋機表示：先去完成任務啦！</div>';
+$('allDone').textContent=data.tasks.filter(t=>t.done).length;$('drawCount').textContent=data.draws;$('collectionCount').textContent=data.collection.length;
+$('rankText').textContent='稱號：'+(data.draws>=10?'扭蛋界董事長':data.tasks.filter(t=>t.done).length>=5?'待辦終結者':data.draws>=3?'驚喜收集狂':'待機中的傳說');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(!v)return;data.tasks.push({name:v,done:false});$('taskInput').value='';save()};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+$('taskList').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){let t=data.tasks[+e.target.dataset.check];if(!t.done){t.done=true;data.coins++;}else t.done=false;save()}});
+$('taskList').addEventListener('click',e=>{if(e.target.dataset.del!==undefined){data.tasks.splice(+e.target.dataset.del,1);save()}});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+$('draw').onclick=()=>{if(data.coins<1)return;data.coins--;data.draws++;$('result').classList.remove('show');$('machine').classList.add('shake');$('capsule').style.display='none';$('draw').disabled=true;$('gachaMsg').textContent='扭蛋機正在運轉……請做好心理準備（？）';setTimeout(()=>{let x=surprises[Math.floor(Math.random()*surprises.length)];$('machine').classList.remove('shake');$('capsule').style.display='block';$('resultEmoji').textContent=x[0];$('resultTitle').textContent=x[1];$('resultText').textContent=x[2];$('result').classList.add('show');data.collection.push({emoji:x[0],title:x[1],text:x[2]});save()},1050)};
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+}
+</script></body></html>
